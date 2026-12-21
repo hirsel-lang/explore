@@ -214,3 +214,23 @@ fn a_plan_of_k_words_drives_exactly_k_attempts() -> Result[(), ()] {
         },
     )
 }
+
+// An exact plan must be resumable after a refused step even with duplicate
+// options. Enumerate all two-action tapes and both menu permutations.
+@test
+fn refused_replay_keeps_the_cursor_and_duplicate_actions() -> Result[(), ()] {
+    for a in 0u64 .. 2 {
+        for b in 0u64 .. 2 {
+            for first in 0u64 .. 2 {
+                let mut p = plan.exact([a, b])
+                assert(plan.next(mut p, [first, 1 - first, first]) == Ok(Some(a)))
+                assert(plan.next(mut p, [1 - b, 1 - b]) == Error(plan.Diverged(index: 1)))
+                assert(plan.finish(p) == Error(plan.Unused(index: 1, remaining: 1)))
+                assert(plan.next(mut p, [b, b]) == Ok(Some(b)))
+                assert(plan.next(mut p, []) == Ok(None))
+                assert(plan.finish(p) == Ok(()))
+            }
+        }
+    }
+    Ok(())
+}

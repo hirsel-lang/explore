@@ -16,17 +16,7 @@ pkg_v1.Package(
         ],
         root_limit: Some(134217728),
         grants: [Tasks],
-        runs: [
-            (
-                "hirsel.ai/explore@1/waiting/confirmations_respect_the_virtual_deadline",
-                TestRun(
-                    grant_change: Some(ReplaceNonDir([
-                        Env(["HIRSEL_TEST_PROPERTY_CORPUS"]),
-                        Tasks,
-                    ])),
-                ),
-            ),
-        ],
+        runs: [],
         refusals: Some(["refusals/opaque_plan.hirsel"]),
     )),
 )

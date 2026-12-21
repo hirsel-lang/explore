@@ -136,8 +136,6 @@ pub fn render(requests: List[Request]) -> String {
     take out
 }
 
-pub const GENERATOR: u64 = 1
-
 pub fn words() -> std.prop.Gen[List[u64]] {
     std.prop.list_of(std.prop.u64_in(0, 0xffffffffffffffffu64), 0, 8)
 }
@@ -146,14 +144,6 @@ pub fn settings() -> std.prop.Config {
     let mut cfg = std.prop.config()
     cfg.cases = 64
     cfg
-}
-
-pub fn classify(message: String) -> u64 {
-    if string.starts_with(message, "late:") {
-        1
-    } else {
-        99
-    }
 }
 
 pub fn law(take c: std.prop.Case[List[u64], Server]) -> Result[(), String] waits {
@@ -168,16 +158,17 @@ pub fn law(take c: std.prop.Case[List[u64], Server]) -> Result[(), String] waits
 }
 
 @test
-fn confirmations_respect_the_virtual_deadline(e: Env, tasks: Tasks) -> Result[(), ()] waits {
-    std.prop.check_tasks_corpus(
-        e,
+fn confirmations_respect_the_virtual_deadline(tasks: Tasks) -> Result[(), ()] waits {
+    let (index, generated) = saved()
+    let case = std.prop.Case(
+        value: take generated,
+        index,
+        world_seed: std.prop.world_seed(0, index),
         tasks,
-        Sound,
-        std.prop.Corpus(generator: GENERATOR, label: Some(classify)),
-        settings(),
-        words(),
-        law,
+        context: Sound,
     )
+    assert(law(take case) == Ok(()))
+    std.prop.check_tasks(tasks, Sound, settings(), words(), law)
 }
 
 fn late_edge() -> List[Request] {
