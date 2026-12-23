@@ -101,9 +101,11 @@ fn settings() -> std.prop.Config {
 fn reduced_label(found: std.prop.Found) -> u64 {
     let mut text = string.new()
     std.prop.report(found, mut text)
-    if string.contains(text, "law: dup:") {
+    let end = option.unwrap_or(string.find(text, 0, "; first failure "), string.byte_len(text))
+    let shrunk = string.slice(text, 0, end)
+    if string.contains(shrunk, "law: dup:") {
         1
-    } else if string.contains(text, "law: lost:") {
+    } else if string.contains(shrunk, "law: lost:") {
         2
     } else {
         99
