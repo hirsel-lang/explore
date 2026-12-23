@@ -272,13 +272,13 @@ fn a_perturbed_tape_is_not_replayed() -> Result[(), ()] {
     for i in 0 .. n - 1 {
         list.push(mut truncated, values[i])
     }
-    assert(exact_words(take truncated) == None)
+    assert(exact_words(truncated) == None)
     let mut extended = clone(values)
     list.push(mut extended, 0)
-    assert(exact_words(take extended) == None)
+    assert(exact_words(extended) == None)
     let mut clamped = clone(values)
     clamped[n - 1] = 5
-    assert(exact_words(take clamped) == None)
+    assert(exact_words(clamped) == None)
     Ok(())
 }
 
