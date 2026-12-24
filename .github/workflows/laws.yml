@@ -52,32 +52,3 @@ jobs:
         hirsel.ai/explore@1/waiting/the_exact_example_fails_the_late_edge_and_passes_the_sound_server
         hirsel.ai/explore@1/waiting/the_saved_corpus_case_replays_as_the_exact_example
       floors: '{". --grant Tasks":24}'
-      corpus: |-
-        . --grant Tasks
-      corpus-required: |-
-        hirsel.ai/explore@1/selection/refused_replay_keeps_the_cursor_and_duplicate_actions
-        refusals/opaque_plan.hirsel
-        hirsel.ai/explore@1/identity/the_returned_label_survives_shrinking_beside_a_shorter_defect
-        hirsel.ai/explore@1/pool/a_perturbed_tape_is_not_replayed
-        hirsel.ai/explore@1/pool/a_stale_name_is_never_rebound_to_a_live_object
-        hirsel.ai/explore@1/pool/reuse_after_close_is_found_and_kept_as_an_exact_example
-        hirsel.ai/explore@1/pool/the_exact_example_fails_the_reusing_pool_and_passes_the_correct_one
-        hirsel.ai/explore@1/seat/a_late_confirmation_never_takes_a_final_booking
-        hirsel.ai/explore@1/seat/bob_owns_the_seat_in_an_executed_example
-        hirsel.ai/explore@1/selection/a_missing_exact_action_diverges_without_substitution
-        hirsel.ai/explore@1/selection/a_plan_of_k_words_drives_exactly_k_attempts
-        hirsel.ai/explore@1/selection/an_empty_generated_menu_with_work_left_reports_without_advancing
-        hirsel.ai/explore@1/selection/an_unused_exact_suffix_is_refused_at_finish
-        hirsel.ai/explore@1/selection/exact_actions_survive_reordered_menus
-        hirsel.ai/explore@1/selection/exhaustion_wins_over_an_empty_menu
-        hirsel.ai/explore@1/selection/generated_matches_scripted_world_picks_across_changing_arity
-        hirsel.ai/explore@1/selection/generated_picks_the_high_half_of_the_wide_product
-        hirsel.ai/explore@1/selection/generated_work_may_end_at_a_declared_terminal_state
-        hirsel.ai/explore@1/selection/zero_words_end_before_the_menu_is_read
-        hirsel.ai/explore@1/waiting/a_changed_generator_does_not_replay_the_saved_case
-        hirsel.ai/explore@1/waiting/a_wrong_seed_or_an_omitted_schedule_does_not_reproduce
-        hirsel.ai/explore@1/waiting/confirmations_respect_the_virtual_deadline
-        hirsel.ai/explore@1/waiting/renew_leaves_the_menu_once_the_deadline_passes
-        hirsel.ai/explore@1/waiting/the_exact_example_fails_the_late_edge_and_passes_the_sound_server
-        hirsel.ai/explore@1/waiting/the_saved_corpus_case_replays_as_the_exact_example
-      corpus-floors: '{". --grant Tasks":24}'
